@@ -1,0 +1,12 @@
+<header>
+  <div class="date">
+    <!-- "Thursday" / "November 12, 2026" -->
+    <span class="day">{{ now() | date: 'EEEE' }}</span>
+    <span class="sub-text">{{ now() | date: 'MMMM d, y' }}</span>
+  </div>
+  <div class="time" (click)="clockClick.emit()">
+    <app-icon name="clock" />
+    <!-- "7:25:10 PM" -->
+    <span class="clock-text" translate="no">{{ now() | date: 'h:mm:ss a' }}</span>
+  </div>
+</header>

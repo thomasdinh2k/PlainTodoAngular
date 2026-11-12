@@ -1,0 +1,85 @@
+:host {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-row-gap);
+  border-left: var(--stripe-width) solid var(--accent);
+  border-bottom: 1px solid var(--color-divider);
+  padding-block: var(--space-3);
+  padding-right: var(--space-row-end);
+  margin-bottom: var(--space-2);
+}
+
+/* h3: reset the browser's heading size and weight to body text */
+.title {
+  margin-bottom: var(--space-1);
+  color: var(--color-text);
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+:host(.done) .title {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+
+.checkbox {
+  padding: 0 0 0 var(--space-row-x);
+  border: none;
+  background: none;
+  color: var(--color-check);
+}
+
+:host(.done) .checkbox {
+  color: var(--color-check-done);
+}
+
+.checkbox app-icon {
+  width: var(--size-check);
+  height: var(--size-check);
+}
+
+/* Hover / keyboard focus: the circle grows a little */
+.checkbox:hover app-icon,
+.checkbox:focus-visible app-icon {
+  transform: scale(1.1);
+}
+
+.task-description {
+  display: flex;
+  flex-wrap: wrap; /* on narrow screens the date moves to its own line */
+  align-items: center;
+  gap: var(--space-badge-gap);
+  font-size: var(--text-xs);
+}
+
+.created-at {
+  line-height: 1;
+  color: var(--color-text-muted);
+  /* the gap after the last badge is a little wider than between badges */
+  margin-left: calc(var(--space-meta-gap) - var(--space-badge-gap));
+}
+
+.btn-delete {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: var(--size-delete-height);
+  padding-inline: var(--space-2-5);
+  border: var(--border-thin) solid var(--color-danger-border);
+  border-radius: var(--border-radius-md);
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger-text);
+}
+
+/* Hover / keyboard focus: a slightly deeper red background */
+.btn-delete:hover,
+.btn-delete:focus-visible {
+  background-color: color-mix(in srgb, var(--color-danger-bg), var(--color-danger-border) 18%);
+}
+
+.btn-delete app-icon {
+  width: 1em;
+  height: 1em;
+}

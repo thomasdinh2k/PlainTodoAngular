@@ -1,11 +1,27 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { AddTaskForm } from './components/add-task-form/add-task-form';
+import { CategoryNav } from './components/category-nav/category-nav';
+import { TaskList } from './components/task-list/task-list';
+import { TaskStats } from './components/task-stats/task-stats';
+import { TodayHeader } from './components/today-header/today-header';
+import { Icon } from './shared/icon/icon';
+import { NewTask } from './tasks/task.model';
+import { TaskStore } from './tasks/task-store';
 
 @Component({
-  imports: [],
   selector: 'app-root',
-  styleUrl: './app.css',
+  imports: [AddTaskForm, CategoryNav, Icon, TaskList, TaskStats, TodayHeader],
   templateUrl: './app.html',
+  styleUrl: './app.css',
 })
 export class App {
-  protected readonly title = signal('plain-todo-angular');
+  protected readonly store = inject(TaskStore);
+
+  protected addTask(newTask: NewTask): void {
+    try {
+      this.store.add(newTask);
+    } catch (e) {
+      console.error('Error while submitting form', e);
+    }
+  }
 }

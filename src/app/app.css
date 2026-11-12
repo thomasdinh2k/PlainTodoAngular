@@ -1,0 +1,54 @@
+/* Page layout: sidebar | main */
+:host {
+  display: grid;
+  grid-template-columns: var(--size-sidebar) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--space-layout-gap);
+  height: 100dvh;
+  padding: var(--space-page);
+}
+
+/* On small screens, stack the sidebar above the main content */
+@media (width <= 560px) {
+  :host {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    height: auto;
+    min-height: 100dvh;
+  }
+}
+
+.panel {
+  padding: var(--space-panel-padding);
+  border: var(--border-hairline) solid var(--color-border-surface);
+  border-radius: var(--border-radius-xl);
+  background: var(--color-bg-surface);
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-section-gap);
+  min-height: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: 1.5rem;
+  color: var(--color-primary-strong);
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+/* Drop the browser's big bold h1 look; the header sets the size and weight */
+.brand h1 {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.brand app-icon {
+  color: var(--color-primary);
+}

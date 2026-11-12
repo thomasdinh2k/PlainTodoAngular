@@ -1,0 +1,34 @@
+:host {
+  display: contents;
+}
+
+.stat {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-stat-gap);
+}
+
+@media (width <= 560px) {
+  .stat {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.stat-tile {
+  background-color: var(--tint);
+  border-radius: var(--border-radius-xl);
+  padding: var(--space-stat-padding);
+}
+
+.stat-label {
+  color: var(--on-tint-soft);
+  font-size: var(--text-xs);
+  line-height: 1.3;
+}
+
+.stat-value {
+  color: var(--on-tint);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1;
+}

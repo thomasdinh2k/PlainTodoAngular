@@ -1,0 +1,33 @@
+<!-- No [formRoot] on purpose: it adds `novalidate`, and we want the browser's own
+     "please fill in this field" message, like the vanilla version. -->
+<form aria-label="Add task" (submit)="onSubmit($event)">
+  <label for="title" class="visually-hidden">Title</label>
+  <input
+    #titleInput
+    id="title"
+    type="text"
+    placeholder="Prepare sprint demo"
+    [formField]="taskForm.title"
+  />
+
+  <div>
+    <label for="category" class="visually-hidden">Category</label>
+    <select id="category" [formField]="taskForm.category">
+      @for (category of categories; track category) {
+        <option [value]="category">{{ category | titlecase }}</option>
+      }
+    </select>
+
+    <label for="priority" class="visually-hidden">Priority</label>
+    <select id="priority" [formField]="taskForm.priority">
+      @for (priority of priorities; track priority) {
+        <option [value]="priority">{{ priority | titlecase }}</option>
+      }
+    </select>
+
+    <button type="submit">
+      <app-icon name="plus" />
+      Add task
+    </button>
+  </div>
+</form>

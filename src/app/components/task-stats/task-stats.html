@@ -1,0 +1,8 @@
+<dl class="stat" aria-label="Task summary">
+  @for (tile of tiles; track tile.key) {
+    <div [class]="'stat-tile stat-' + tile.key">
+      <dt class="stat-label">{{ tile.label }}</dt>
+      <dd class="stat-value">{{ stat()[tile.key] }}</dd>
+    </div>
+  }
+</dl>

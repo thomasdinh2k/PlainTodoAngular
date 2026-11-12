@@ -1,0 +1,24 @@
+<section class="task-list" aria-labelledby="tasks-heading">
+  <h2 id="tasks-heading" class="visually-hidden">Task List</h2>
+  <p class="task-count sub-text">{{ countLabel() }}</p>
+
+  <ul class="task-items" role="list" [hidden]="isEmpty()">
+    @for (task of sortedTasks(); track task.id) {
+      <li
+        app-task-item
+        [task]="task"
+        (toggle)="toggleTask.emit(task.id)"
+        (delete)="deleteTask.emit(task.id)"
+      ></li>
+    }
+  </ul>
+
+  <!-- Kept in the DOM (only hidden) so the status region is announced when it changes -->
+  <div class="empty-state" role="status" [hidden]="!isEmpty()">
+    <span class="empty-state-icon"><app-icon name="clipboard" /></span>
+    <p class="empty-state-title">
+      {{ category() === 'all' ? 'No tasks yet' : 'No ' + (category() | titlecase) + ' tasks' }}
+    </p>
+    <p class="empty-state-text">Add your first task using the form above.</p>
+  </div>
+</section>

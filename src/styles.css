@@ -1,1 +1,65 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global styles: reset, design tokens, theme classes, and rules shared by every component.
+   Component-specific styles live next to each component. */
+@import './styles/reset.css';
+@import './styles/variables.css';
+@import './styles/theme.css';
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  background: var(--color-bg-page);
+}
+
+.sub-text {
+  color: var(--color-primary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.badge {
+  padding: var(--space-1) var(--space-badge-x);
+  border-radius: var(--border-radius-md);
+  background-color: var(--tint);
+  color: var(--on-tint);
+  font-size: var(--text-xs);
+  line-height: 1;
+}
+
+.visually-hidden:not(:focus):not(:active) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0); /* Legacy property for Internet Explorer */
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Hover/click feedback shared by every button: colors fade, a click presses it in */
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  input,
+  select {
+    transition:
+      background-color 0.15s,
+      border-color 0.15s,
+      color 0.15s,
+      transform 0.1s;
+  }
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* Keyboard focus: one themed ring for every control. :focus-visible skips mouse
+   clicks on buttons, so the click effects above don't get an outline. */
+:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}

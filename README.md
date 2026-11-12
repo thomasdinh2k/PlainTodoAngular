@@ -1,59 +1,45 @@
-# PlainTodoAngular
+# PlainToDo (Angular)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.6.
+The Angular 22 version of [PlainToDo](../PlainToDo), the vanilla HTML/CSS/JS task board.
+Same look and behaviour, rebuilt with standalone components, signals and Signal Forms.
 
-## Development server
+<img width="718" alt="UI reference" src="docs/UI-reference.png" />
 
-To start a local development server, run:
+## Commands
 
-```bash
-ng serve
-```
+| Command                     | What it does                                      |
+| --------------------------- | ------------------------------------------------- |
+| `npm start`                 | Dev server at http://localhost:4200 (live reload) |
+| `npm run build`             | Production build into `dist/`                     |
+| `npm test`                  | Unit tests with Vitest (watch mode)               |
+| `npx ng test --watch=false` | Run the unit tests once                           |
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## How the vanilla files map to Angular
 
-## Code scaffolding
+| Vanilla (`PlainToDo/`)                        | Angular (`src/`)                                                                          |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `js/config/constants.js`                      | `app/tasks/task.model.ts` (constants + TypeScript types)                                  |
+| `js/tasks/internal/task-actions.js`           | `app/tasks/task-actions.ts` (same pure functions)                                         |
+| `js/tasks/internal/task-selectors.js`         | `app/tasks/task-selectors.ts`                                                             |
+| `js/tasks/internal/task-validation.js`        | `app/tasks/task-validation.ts`                                                            |
+| `js/tasks/internal/task-store.js` (observer)  | `app/tasks/task-store.ts`: a service holding a `signal`, with `computed` stats and counts |
+| `js/storage/local-storage.js`                 | `app/tasks/task-storage.ts` (injectable service)                                          |
+| `mock/tasks.js`                               | `app/tasks/mock-tasks.ts`                                                                 |
+| `js/main.js` (wiring)                         | `app/app.ts` + `app/app.html`                                                             |
+| `js/ui/internal/categories.js`                | `app/components/category-nav/`                                                            |
+| `js/ui/internal/clock.js`                     | `app/components/today-header/` (uses Angular's `date` pipe)                               |
+| `js/ui/internal/stats.js`                     | `app/components/task-stats/`                                                              |
+| `js/ui/internal/form.js`                      | `app/components/add-task-form/` (Signal Forms)                                            |
+| `js/ui/internal/task-list.js` + `<template>`  | `app/components/task-list/` + `app/components/task-item/`                                 |
+| `js/ui/internal/icons.js`                     | `app/shared/icon/icon.ts` (`<app-icon name="…">`)                                         |
+| `js/ui/internal/dom.js`, `utils/*.js`         | Not needed: templates, `date` and `titlecase` pipes replace them                          |
+| `css/reset.css`, `variables.css`, `theme.css` | `styles/` (global, imported by `styles.css`)                                              |
+| `css/style.css`                               | Split into each component's own `.css` file                                               |
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Notes
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Tasks are saved to `localStorage` under the same key as the vanilla app (`plaintodo.tasks`).
+- Click the clock while the list is empty to load 50 demo tasks.
+- The category sidebar shows counts only; filtering is not implemented (same as the vanilla app).
+- Wrapper components use `:host { display: contents }`, so the rendered DOM keeps the same
+  semantic structure (`aside`, `main`, `nav`, `dl`, `form`, `section`, `ul > li`) as the original.

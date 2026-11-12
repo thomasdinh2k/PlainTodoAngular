@@ -1,0 +1,36 @@
+@let t = task();
+
+<button
+  class="checkbox"
+  type="button"
+  [attr.aria-pressed]="t.isCompleted"
+  [attr.aria-label]="'Done: “' + t.title + '”'"
+  (click)="toggle.emit()"
+>
+  <app-icon [name]="t.isCompleted ? 'circleCheck' : 'circle'" />
+</button>
+
+<div>
+  <h3 class="title">{{ t.title }}</h3>
+  <div class="task-description">
+    <div [class]="'badge priority-' + t.priority">{{ t.priority | titlecase }}</div>
+    <div [class]="'badge cat-' + t.category">{{ t.category | titlecase }}</div>
+    <!-- "Sun, Nov 8, 2026, 6:39 PM" -->
+    <span class="created-at">
+      Added
+      <time [attr.datetime]="createdAtIso()">{{
+        t.createdAt | date: 'EEE, MMM d, y, h:mm a'
+      }}</time>
+    </span>
+  </div>
+</div>
+
+<button
+  class="btn-delete"
+  type="button"
+  [attr.aria-label]="'Delete “' + t.title + '”'"
+  (click)="delete.emit()"
+>
+  <app-icon name="trash" />
+  Delete
+</button>

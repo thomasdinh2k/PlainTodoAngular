@@ -1,0 +1,76 @@
+:host {
+  display: contents;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-form-gap);
+  padding: var(--space-form-padding);
+  border: var(--border-thin) solid var(--color-border-surface);
+  border-radius: var(--border-radius-md);
+}
+
+form > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-form-gap);
+}
+
+form > div > select {
+  flex: 100 1 var(--size-add-button);
+  min-width: 0;
+}
+
+form > div > button {
+  flex: 1 0 var(--size-add-button);
+}
+
+input,
+select,
+button {
+  height: var(--size-control-height);
+}
+
+input,
+select {
+  width: 100%;
+  padding-inline: var(--space-control-x);
+  border: var(--border-thin) solid var(--color-border-input);
+  border-radius: var(--border-radius-md);
+  background-color: var(--color-bg-surface);
+  color: var(--color-text);
+  font-size: var(--text-md);
+}
+
+input:hover,
+select:hover,
+input:focus-visible,
+select:focus-visible {
+  border-color: var(--color-primary);
+}
+
+input::placeholder {
+  color: var(--color-text-muted);
+}
+
+select {
+  cursor: pointer;
+}
+
+button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: var(--border-thin) solid var(--color-primary-strong);
+  border-radius: var(--border-radius-md);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 500;
+}
+
+button:hover,
+button:focus-visible {
+  background: var(--color-primary-strong);
+}
