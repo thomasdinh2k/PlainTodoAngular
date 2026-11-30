@@ -11,9 +11,5 @@
   <app-today-header (clockClick)="store.loadMockIfEmpty()" />
   <app-task-stats [stat]="store.stat()" />
   <app-add-task-form (addTask)="addTask($event)" />
-  <app-task-list
-    [tasks]="store.tasks()"
-    (toggleTask)="store.toggle($event)"
-    (deleteTask)="store.delete($event)"
-  />
+  <app-test-form-comp></app-test-form-comp>
 </main>

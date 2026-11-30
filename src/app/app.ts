@@ -7,10 +7,11 @@ import { TodayHeader } from './components/today-header/today-header';
 import { Icon } from './shared/icon/icon';
 import { NewTask } from './tasks/task.model';
 import { TaskStore } from './tasks/task-store';
+import { TestFormComp } from './components/form/test-form-comp/test-form-comp';
 
 @Component({
   selector: 'app-root',
-  imports: [AddTaskForm, CategoryNav, Icon, TaskList, TaskStats, TodayHeader],
+  imports: [AddTaskForm, CategoryNav, Icon, TaskList, TaskStats, TodayHeader, TestFormComp],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
