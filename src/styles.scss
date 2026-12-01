@@ -1,13 +1,16 @@
 /* Global styles: reset, design tokens, theme classes, and rules shared by every component.
    Component-specific styles live next to each component. */
+@use 'form';
 @import './styles/reset.css';
 @import './styles/variables.css';
 @import './styles/theme.css';
+
 @import url('https://unpkg.com/bootstrap@3.3.7/dist/css/bootstrap.min.css');
 
 :root {
   --mat-badge-background-color: orange;
 }
+
 
 
 body {

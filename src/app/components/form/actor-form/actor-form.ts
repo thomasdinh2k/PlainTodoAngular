@@ -15,19 +15,25 @@ export class Actor {
 @Component({
   imports: [FormsModule, JsonPipe],
   selector: 'app-actor-form',
-  styles: ``,
+  styles: `
+
+  `,
   templateUrl: './actor-form.html',
 })
 export class ActorForm {
-  skills = ['Method Acting', 'Singing', 'Dancing', 'Swordfighting', "Dying"];
-  model = new Actor(18, 'Tom Cruise', this.skills[3], true, 'CW Productions');
-  submitted = false;
+  skills = ['Method Acting', 'Singing', 'Dancing', 'Sword Fighting'];
+  model = new Actor(18, 'Samanta Hathaway', this.skills[3], true, 'CW Productions');
+  isSubmitted = false;
 
   constructor(  ) {
 
   }
 
+  onReset(): void {
+    this.model = new Actor(42, '', '', false);
+  }
+
   onSubmit() {
-    this.submitted = true;
+    this.isSubmitted = true;
   }
 }

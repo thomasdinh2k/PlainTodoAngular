@@ -1,0 +1,9 @@
+$invalid-color:#a94442;
+$valid-color: #42A948;
+.ng-valid[required] {
+  border-left: 5px solid $valid-color;
+}
+
+.ng-invalid:not(form) {
+  border-left: 5px solid $invalid-color;
+}
