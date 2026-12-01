@@ -1,0 +1,28 @@
+<form #actorForm="ngForm">
+  <div class="form-group">
+    <label for="name">Name</label>
+    <input
+      type="text"
+      [(ngModel)]="model.name"
+      class="form-control"
+      id="name"
+      name="name"
+      required
+    />
+
+    <label for="skill">Skill</label>
+    <select class="form-control" id="skill required">
+      @for (s of skills; track $index) {
+        <option [value]="s">{{s}}</option>
+      }
+    </select>
+    <button [disabled]="actorForm.invalid">Submit</button>
+  </div>
+
+</form>
+
+<h2>Data model</h2>
+<pre> {{ model | json }}</pre>
+<h2>Actor Form</h2>
+<pre>{{ actorForm.value | json }}</pre>
+<pre>{{ actorForm.valid | json }}</pre>

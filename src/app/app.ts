@@ -8,10 +8,20 @@ import { Icon } from './shared/icon/icon';
 import { NewTask } from './tasks/task.model';
 import { TaskStore } from './tasks/task-store';
 import { TestFormComp } from './components/form/test-form-comp/test-form-comp';
+import { ActorForm } from './components/form/actor-form/actor-form';
 
 @Component({
   selector: 'app-root',
-  imports: [AddTaskForm, CategoryNav, Icon, TaskList, TaskStats, TodayHeader, TestFormComp],
+  imports: [
+    AddTaskForm,
+    CategoryNav,
+    Icon,
+    TaskList,
+    TaskStats,
+    TodayHeader,
+    TestFormComp,
+    ActorForm,
+  ],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

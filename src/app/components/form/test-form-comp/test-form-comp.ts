@@ -10,10 +10,10 @@ import { FormsModule } from '@angular/forms';
     }
   `,
   template: `
-    <form ngNoForm>
+    <form>
       <fieldset>
         <div class="form-group">
-          <label>First Name</label>
+          <label for="firstName">First Name</label>
           <input type="text" class="form-control" required name="firstName"/>
         </div>
 

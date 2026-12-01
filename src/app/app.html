@@ -9,7 +9,6 @@
 
 <main class="panel">
   <app-today-header (clockClick)="store.loadMockIfEmpty()" />
-  <app-task-stats [stat]="store.stat()" />
-  <app-add-task-form (addTask)="addTask($event)" />
-  <app-test-form-comp></app-test-form-comp>
+
+  <app-actor-form />
 </main>

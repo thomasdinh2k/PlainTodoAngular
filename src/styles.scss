@@ -3,6 +3,12 @@
 @import './styles/reset.css';
 @import './styles/variables.css';
 @import './styles/theme.css';
+@import url('https://unpkg.com/bootstrap@3.3.7/dist/css/bootstrap.min.css');
+
+:root {
+  --mat-badge-background-color: orange;
+}
+
 
 body {
   font-family: var(--font-sans);
