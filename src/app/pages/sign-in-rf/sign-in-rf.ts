@@ -10,6 +10,7 @@ import {
 } from '@angular/forms';
 import { JsonPipe } from '@angular/common';
 import { MatButton } from '@angular/material/button';
+import { noWhitespaceValidator } from '../validator/functions';
 
 @Component({
   imports: [MatFormField, MatLabel, MatCheckbox, ReactiveFormsModule, JsonPipe, MatButton],
@@ -43,7 +44,7 @@ export class SignInRf {
   signInForm = this.fb.group({
     username: [
       '',
-      [Validators.required, Validators.minLength(6), Validators.pattern(/^[a-z]{6,32}$/i)],
+      [Validators.required, Validators.minLength(6), noWhitespaceValidator()],
     ],
     password: [
       '',

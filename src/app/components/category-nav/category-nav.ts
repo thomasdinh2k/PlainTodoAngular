@@ -1,5 +1,6 @@
-import { Component, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { CategoryCounts, CategoryFilter } from '../../tasks/task.model';
+import { Router } from '@angular/router';
 
 interface CategoryNavItem {
   key: CategoryFilter;
@@ -20,6 +21,7 @@ const NAV_ITEMS: readonly CategoryNavItem[] = [
   styleUrl: './category-nav.css',
 })
 export class CategoryNav {
+  protected router = inject(Router)
   readonly counts = input.required<CategoryCounts>();
   /** Category marked as current. Filtering is not implemented yet, so it stays on "all". */
   readonly current = input<CategoryFilter>('all');

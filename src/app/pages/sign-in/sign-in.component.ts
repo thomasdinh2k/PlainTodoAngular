@@ -4,25 +4,44 @@ import { MatCheckbox } from '@angular/material/checkbox';
 import { MatButton } from '@angular/material/button';
 import { FormsModule, NgForm } from '@angular/forms';
 import { JsonPipe } from '@angular/common';
+import { NoWhitespaceValidatorDirective } from '../validator/functions';
 
 @Component({
-  imports: [MatFormField, MatLabel, MatCheckbox, MatButton, MatInput, FormsModule, JsonPipe],
+  imports: [
+    MatFormField,
+    MatLabel,
+    MatCheckbox,
+    MatButton,
+    MatInput,
+    FormsModule,
+    JsonPipe,
+    NoWhitespaceValidatorDirective,
+  ],
   selector: 'app-sign-in',
   styles: `
     form h2 {
       margin-bottom: 1rem;
+    }
+
+    .error {
+      color: darkred;
+      padding: 0.5rem;
     }
   `,
   templateUrl: './sign-in.component.html',
 })
 export class SignInComponent {
   userInfo = {
-    userName: 'thomasdinh',
-    password: 'something',
-    rememberMe: true,
+    userName: '',
+    password: '',
+    rememberMe: false,
   };
 
   onSubmit(form: NgForm) {
     console.log('submit', form.value);
+  }
+
+  logForm(form: any, str?: string): void {
+    console.log(str, form);
   }
 }

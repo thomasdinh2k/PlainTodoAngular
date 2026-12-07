@@ -1,18 +1,8 @@
 <nav class="categories" aria-labelledby="categories-heading">
   <h2 id="categories-heading" class="sub-text">Categories</h2>
 
-  <ul class="categories-list" role="list">
-    @for (item of items; track item.key) {
-      <li>
-        <div
-          [class]="'categories-item cat-' + item.key"
-          [attr.aria-current]="item.key === current() ? 'true' : null"
-        >
-          <span class="dot" aria-hidden="true"></span>
-          <span class="categories-name">{{ item.label }}</span>
-          <span class="badge">{{ counts()[item.key] }}</span>
-        </div>
-      </li>
-    }
-  </ul>
+  <div style="display: flex; gap: 10px;">
+    <button (click)="router.navigate(['/sign-in'])">Template Driven Form</button>
+    <button (click)="router.navigate(['/sign-in-rf'])">Reactive Form</button>
+  </div>
 </nav>

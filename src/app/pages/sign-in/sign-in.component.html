@@ -4,15 +4,39 @@
     class="sign-in-form"
     (ngSubmit)="onSubmit(signInForm)"
   >
-    <h2>Sign in</h2>
+    <h2>Sign in form (using template driven form)</h2>
     <div class="row-control">
       <mat-form-field appearance="outline">
         <mat-label>Username</mat-label>
         <input
           name="username"
           matInput placeholder="Username"
-          [(ngModel)]="userInfo.userName"/>
+          minlength="6"
+          required
+          [(ngModel)]="userInfo.userName"
+          #name="ngModel"
+          autocomplete="off"
+          appNoWhitespaceValidator
+          (click)="logForm(name.control.errors, '#name=ngModel')"
+        />
       </mat-form-field>
+
+      @let userNameControl = name;
+      @if (userNameControl && signInForm.invalid) {
+
+        <pre>{{ userNameControl.errors | json }}</pre>
+
+        @if (userNameControl.hasError('required')) {
+          <p class="error">This field is required!</p>
+        }
+
+        @if (userNameControl.hasError('minlength')) {
+          @let requiredLength= userNameControl.getError('minlength')['requiredLength'];
+          @let currentLength = userNameControl.getError('minlength')['actualLength'];
+          <p class="error">Input length not satisfactory: {{currentLength}}/{{requiredLength}}</p>
+        }
+
+      }
     </div>
     <div class="row-control">
       <mat-form-field appearance="outline">
@@ -30,7 +54,8 @@
       >Remember me</mat-checkbox>
     </div>
     <div class="row-control row-actions">
-      <button mat-raised-button color="primary" type="submit">Sign in</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="signInForm.invalid">Sign in</button>
+      <button type="button" (click)="logForm(signInForm, 'sign-in form')">Log</button>
     </div>
   </form>
 

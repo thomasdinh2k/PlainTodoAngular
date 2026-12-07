@@ -4,7 +4,7 @@
 // Learn more about theming and how to use it for your application's
 // custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
-
+@use 'form';
 html {
   height: 100%;
   @include mat.theme(
@@ -38,7 +38,7 @@ body {
 }
 /* Global styles: reset, design tokens, theme classes, and rules shared by every component.
    Component-specific styles live next to each component. */
-@use 'form';
+
 @import './styles/reset.css';
 @import './styles/variables.css';
 @import './styles/theme.css';

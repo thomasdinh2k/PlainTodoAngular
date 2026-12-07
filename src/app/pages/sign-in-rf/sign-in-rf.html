@@ -1,9 +1,10 @@
 <div class="container">
   <form class="sign-in-form" [formGroup]="signInForm">
-    <h2>Sign in</h2>
+    <h2>Sign in (using Reactive Form)</h2>
     <div class="row-control">
       <label for="username">Username</label>
-      <input id="username" name="username" type="text" formControlName="username" placeholder="Username...">
+      <input id="username" name="username" type="text" formControlName="username" placeholder="Username..."
+             autocomplete="false">
 
       <pre>{{signInForm.get('username')?.errors | json }}</pre>
     </div>
@@ -25,5 +26,5 @@
   </form>
   <pre>{{ signInForm.value | json }}</pre>
   <p>Errors</p>
-  <pre> {{ signInForm.errors | json }}</pre>
+  <pre>{{ signInForm.errors | json }}</pre>
 </div>
