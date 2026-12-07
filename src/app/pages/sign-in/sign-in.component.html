@@ -1,0 +1,39 @@
+<div class="container">
+  <form
+    #signInForm="ngForm"
+    class="sign-in-form"
+    (ngSubmit)="onSubmit(signInForm)"
+  >
+    <h2>Sign in</h2>
+    <div class="row-control">
+      <mat-form-field appearance="outline">
+        <mat-label>Username</mat-label>
+        <input
+          name="username"
+          matInput placeholder="Username"
+          [(ngModel)]="userInfo.userName"/>
+      </mat-form-field>
+    </div>
+    <div class="row-control">
+      <mat-form-field appearance="outline">
+        <mat-label>Password</mat-label>
+        <input
+          [(ngModel)]="userInfo.password"
+          name="password"
+          type="password" matInput placeholder="Password" />
+      </mat-form-field>
+    </div>
+    <div class="row-control">
+      <mat-checkbox
+        [(ngModel)]="userInfo.rememberMe"
+        name="rememberMe"
+      >Remember me</mat-checkbox>
+    </div>
+    <div class="row-control row-actions">
+      <button mat-raised-button color="primary" type="submit">Sign in</button>
+    </div>
+  </form>
+
+  <pre>{{ signInForm.value | json }}</pre>
+  <pre>{{ userInfo | json }}</pre>
+</div>

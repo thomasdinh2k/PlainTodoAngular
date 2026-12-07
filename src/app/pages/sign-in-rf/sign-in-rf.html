@@ -1,0 +1,29 @@
+<div class="container">
+  <form class="sign-in-form" [formGroup]="signInForm">
+    <h2>Sign in</h2>
+    <div class="row-control">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" formControlName="username" placeholder="Username...">
+
+      <pre>{{signInForm.get('username')?.errors | json }}</pre>
+    </div>
+    <div class="row-control">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" formControlName="password"  placeholder="Password..." >
+      <pre>{{signInForm.get('password')?.errors | json }}</pre>
+    </div>
+    <div class="row-control">
+      <label>
+        <input type="checkbox"  placeholder="Check me" formControlName="rememberMe"/>
+        Remember me
+      </label>
+    </div>
+    <div class="row-control row-actions">
+      <button [disabled]="signInForm.invalid" mat-raised-button color="primary" type="submit">Sign in</button>
+      <button type="button" (click)="log()">Log</button>
+    </div>
+  </form>
+  <pre>{{ signInForm.value | json }}</pre>
+  <p>Errors</p>
+  <pre> {{ signInForm.errors | json }}</pre>
+</div>

@@ -9,6 +9,7 @@ import { NewTask } from './tasks/task.model';
 import { TaskStore } from './tasks/task-store';
 import { TestFormComp } from './components/form/test-form-comp/test-form-comp';
 import { ActorForm } from './components/form/actor-form/actor-form';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
@@ -21,6 +22,7 @@ import { ActorForm } from './components/form/actor-form/actor-form';
     TodayHeader,
     TestFormComp,
     ActorForm,
+    RouterOutlet,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
