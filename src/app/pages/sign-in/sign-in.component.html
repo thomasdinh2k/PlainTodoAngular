@@ -19,9 +19,9 @@
       <div class="field-control">
         <input
           id="td-username"
-          name="username"
           type="text"
           [(ngModel)]="userInfo.userName"
+          [ngModelOptions]="{updateOn: 'blur', name: 'username'}"
           #name="ngModel"
           required
           minlength="6"

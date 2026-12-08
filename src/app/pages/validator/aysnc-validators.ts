@@ -18,6 +18,7 @@ export const userNameTakenValidator = (control: AbstractControl): ValidationErro
 export function userNameTakenAsyncValidator(
   control: AbstractControl,
 ): Observable<ValidationErrors | null> {
+  console.log('Checking validity by dispatching event!');
   const msg = `Username [${control.value}] is already taken!`;
   let result = takenNames.includes(control.value) ? { taken: msg } : null;
 

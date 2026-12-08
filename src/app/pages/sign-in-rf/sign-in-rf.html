@@ -6,6 +6,7 @@
     </header>
 
     @let username = signInForm.controls.username;
+    @let usernameLabel = isSignInWithEmail ? 'Email' : 'Username';
     @let usernameHasErrors = username.invalid && (username.touched || username.dirty);
     @let usernameIsValid = username.valid && username.dirty;
 
@@ -15,19 +16,19 @@
       [class.is-invalid]="usernameHasErrors"
       [class.is-valid]="usernameIsValid"
     >
-      <label class="field-label" for="username">Username</label>
+      <label class="field-label" for="username">{{ usernameLabel }}</label>
 
       <div class="field-control">
         <input
           id="username"
           type="text"
           formControlName="username"
-          placeholder="e.g. jane_doe"
+          [placeholder]="isSignInWithEmail ? 'abc@xyz' : 'e.g. jane_doe'"
           autocomplete="false"
         />
         <span class="field-status">
           @if (username.pending) {
-            <app-spinner size="sm" label="Checking if the username is taken" />
+            <app-spinner size="sm" label="Checking if the {{ usernameLabel }} is taken" />
           } @else if (usernameHasErrors) {
             <app-icon name="alertCircle" />
           } @else if (usernameIsValid) {
@@ -38,11 +39,11 @@
 
       <div>
         @if (username.pending) {
-          <p class="field-hint">Checking availability…</p>
+          <p class="field-hint">Checking availability for {{ usernameLabel }}...</p>
         } @else if (usernameHasErrors) {
           <ul class="field-errors">
             @if (username.hasError('required')) {
-              <li>Username is required.</li>
+              <li>{{ usernameLabel }} is required.</li>
             }
             @if (username.hasError('minlength')) {
               @let minlength = username.getError('minlength');
@@ -60,12 +61,22 @@
             }
           </ul>
         } @else if (usernameIsValid) {
-          <p class="field-hint">Username is available.</p>
+          <p class="field-hint">{{ usernameLabel }} is available and valid.</p>
         } @else {
-          <p class="field-hint">At least 6 characters, no spaces.</p>
+          @if (isSignInWithEmail) {
+            <p class="field-hint">Must be in email format.</p>
+          } @else {
+            <p class="field-hint">At least 6 characters, no spaces.</p>
+          }
         }
       </div>
     </div>
+
+    <label class="field-check">
+      <input type="checkbox" formControlName="signInEmail" />
+      Sign in with email
+    </label>
+
 
     @let password = signInForm.controls.password;
     @let passwordHasErrors = password.invalid && (password.touched || password.dirty);
@@ -140,5 +151,6 @@ status: {{ signInForm.status }}
 value: {{ signInForm.value | json }}
 username errors: {{ username.errors | json }}
 password errors: {{ password.errors | json }}</pre>
+    <pre>{{usernameValidationDebug | json}}</pre>
   </aside>
 </section>
