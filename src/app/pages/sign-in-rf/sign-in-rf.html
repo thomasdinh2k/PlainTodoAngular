@@ -27,12 +27,14 @@
           autocomplete="false"
         />
         <span class="field-status">
+          <app-icon [name]="'alertCircle'" *appShowError="username" />
+
           @if (username.pending) {
-            <app-spinner size="sm" label="Checking if the {{ usernameLabel }} is taken" />
-          } @else if (usernameHasErrors) {
-            <app-icon name="alertCircle" />
-          } @else if (usernameIsValid) {
-            <app-icon name="circleCheck" />
+            <app-spinner [size]="'sm'" label="Checking if the {{ usernameLabel }} is taken" />
+          }
+
+          @if (usernameIsValid) {
+            <app-icon [name]="'circleCheck'" />
           }
         </span>
       </div>
@@ -40,27 +42,9 @@
       <div>
         @if (username.pending) {
           <p class="field-hint">Checking availability for {{ usernameLabel }}...</p>
-        } @else if (usernameHasErrors) {
-          <ul class="field-errors">
-            @if (username.hasError('required')) {
-              <li>{{ usernameLabel }} is required.</li>
-            }
-            @if (username.hasError('minlength')) {
-              @let minlength = username.getError('minlength');
-              <li>
-                Use at least {{ minlength.requiredLength }} characters ({{
-                  minlength.actualLength
-                }}/{{ minlength.requiredLength }}).
-              </li>
-            }
-            @if (username.hasError('hasWhitespace')) {
-              <li>Spaces aren't allowed.</li>
-            }
-            @if (username.hasError('taken')) {
-              <li>{{ username.getError('taken') }}</li>
-            }
-          </ul>
-        } @else if (usernameIsValid) {
+        }
+
+         @if (usernameIsValid) {
           <p class="field-hint">{{ usernameLabel }} is available and valid.</p>
         } @else {
           @if (isSignInWithEmail) {
@@ -69,6 +53,26 @@
             <p class="field-hint">At least 6 characters, no spaces.</p>
           }
         }
+
+        <ul class="field-errors" *appShowError="username; debugSrc: 'field-errors box'; let ctrlError">
+          @if (ctrlError['required']) {
+            <li>{{ usernameLabel }} is required.</li>
+          }
+          @if (ctrlError['minlength']) {
+            @let minlength = ctrlError['minlength'];
+            <li>
+              Use at least {{ minlength.requiredLength }} characters ({{
+                minlength.actualLength
+              }}/{{ minlength.requiredLength }}).
+            </li>
+          }
+          @if (ctrlError['hasWhitespace']) {
+            <li>{{ ctrlError['hasWhitespace'] }}</li>
+          }
+          @if (ctrlError['taken']) {
+            <li>{{ ctrlError['taken'] }}</li>
+          }
+        </ul>
       </div>
     </div>
 

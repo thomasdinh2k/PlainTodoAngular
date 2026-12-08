@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 import {
   AbstractControl,
   AsyncValidatorFn,
@@ -14,15 +14,17 @@ import { Spinner } from '../../shared/spinner/spinner';
 import { Icon } from '../../shared/icon/icon';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { startWith } from 'rxjs';
+import { FormShowErrorsDirective } from '../../shared/form-show-errors.directive';
 
 @Component({
-  imports: [ReactiveFormsModule, JsonPipe, Spinner, Icon],
+  imports: [ReactiveFormsModule, JsonPipe, Spinner, Icon, FormShowErrorsDirective],
   selector: 'app-sign-in-rf',
   templateUrl: './sign-in-rf.html',
 })
 export class SignInRf {
   private fb = inject(FormBuilder);
 
+  isShow: boolean = false;
   private noSpaceValidator: ValidatorFn = noWhitespaceValidator();
   private userNameTakenAsyncValidator: AsyncValidatorFn = userNameTakenAsyncValidator;
   private minLengthValidator: ValidatorFn = Validators.minLength(6);

@@ -32,7 +32,7 @@ export function noWhitespaceValidator(): ValidatorFn {
     const currentVal = control.value;
 
     return hasWhitespace(currentVal)
-      ? { hasWhitespace: `The current string: [${currentVal}] has a blank whitespace` }
+      ? { hasWhitespace: `The current input value: [${currentVal}] has a blank whitespace` }
       : null;
   };
 }

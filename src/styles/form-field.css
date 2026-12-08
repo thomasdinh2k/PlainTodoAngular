@@ -3,7 +3,7 @@
 .form-page {
   display: flex;
   flex: 1;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: flex-start;
   justify-content: center;
   gap: var(--space-4);

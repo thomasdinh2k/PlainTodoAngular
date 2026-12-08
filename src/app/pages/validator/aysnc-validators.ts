@@ -22,7 +22,7 @@ export function userNameTakenAsyncValidator(
   const msg = `Username [${control.value}] is already taken!`;
   let result = takenNames.includes(control.value) ? { taken: msg } : null;
 
-  return of(result).pipe(delay(5000));
+  return of(result).pipe(delay(2000));
 }
 
 @Directive({
