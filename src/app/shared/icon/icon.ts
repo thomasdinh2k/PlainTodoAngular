@@ -5,7 +5,7 @@ import { Component, computed, input } from '@angular/core';
 // or on its parent to change its colour. Size it by setting width/height on <app-icon>.
 
 export type IconName =
-  'checklist' | 'clock' | 'clipboard' | 'plus' | 'trash' | 'circle' | 'circleCheck';
+  'checklist' | 'clock' | 'clipboard' | 'plus' | 'trash' | 'circle' | 'circleCheck' | 'alertCircle';
 
 /** Icons drawn with a fill instead of a stroke. */
 const FILLED_ICONS: ReadonlySet<IconName> = new Set<IconName>(['circleCheck']);
@@ -58,6 +58,12 @@ const FILLED_ICONS: ReadonlySet<IconName> = new Set<IconName>(['circleCheck']);
         <!-- circle (task not done) -->
         @case ('circle') {
           <svg:path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+        }
+        <!-- alert-circle (invalid form field) -->
+        @case ('alertCircle') {
+          <svg:path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+          <svg:path d="M12 8v4" />
+          <svg:path d="M12 16h.01" />
         }
         <!-- circle-check-filled (done task). The tick is a hole cut out of
              the circle, so whatever is behind the icon shows through it. -->

@@ -1,37 +1,144 @@
-<div class="container">
-  <form class="sign-in-form" [formGroup]="signInForm" (ngSubmit)="submitForm($event)">
-    <h2>Sign in (using Reactive Form)</h2>
-    <div class="row-control">
-      <label for="username">Username</label>
-      <input id="username" name="username" type="text" formControlName="username" placeholder="Username..."
-             autocomplete="false">
-      @if (signInForm.get('username')?.pending) {
-        <app-spinner
-          [label]="'Checking if username is taken'"
-          [size]="'lg'"
+<section class="form-page">
+  <form class="form-card" [formGroup]="signInForm" (ngSubmit)="submitForm($event)" novalidate>
+    <header class="form-card-header">
+      <h2>Sign in</h2>
+      <p class="sub-text">Reactive form</p>
+    </header>
+
+    @let username = signInForm.controls.username;
+    @let usernameHasErrors = username.invalid && (username.touched || username.dirty);
+    @let usernameIsValid = username.valid && username.dirty;
+
+    <div
+      class="field"
+      [class.is-pending]="username.pending"
+      [class.is-invalid]="usernameHasErrors"
+      [class.is-valid]="usernameIsValid"
+    >
+      <label class="field-label" for="username">Username</label>
+
+      <div class="field-control">
+        <input
+          id="username"
+          type="text"
+          formControlName="username"
+          placeholder="e.g. jane_doe"
+          autocomplete="false"
         />
-      }
-      <pre>{{signInForm.get('username')?.errors | json }}</pre>
+        <span class="field-status">
+          @if (username.pending) {
+            <app-spinner size="sm" label="Checking if the username is taken" />
+          } @else if (usernameHasErrors) {
+            <app-icon name="alertCircle" />
+          } @else if (usernameIsValid) {
+            <app-icon name="circleCheck" />
+          }
+        </span>
+      </div>
+
+      <div>
+        @if (username.pending) {
+          <p class="field-hint">Checking availability…</p>
+        } @else if (usernameHasErrors) {
+          <ul class="field-errors">
+            @if (username.hasError('required')) {
+              <li>Username is required.</li>
+            }
+            @if (username.hasError('minlength')) {
+              @let minlength = username.getError('minlength');
+              <li>
+                Use at least {{ minlength.requiredLength }} characters ({{
+                  minlength.actualLength
+                }}/{{ minlength.requiredLength }}).
+              </li>
+            }
+            @if (username.hasError('hasWhitespace')) {
+              <li>Spaces aren't allowed.</li>
+            }
+            @if (username.hasError('taken')) {
+              <li>{{ username.getError('taken') }}</li>
+            }
+          </ul>
+        } @else if (usernameIsValid) {
+          <p class="field-hint">Username is available.</p>
+        } @else {
+          <p class="field-hint">At least 6 characters, no spaces.</p>
+        }
+      </div>
     </div>
-    <div class="row-control">
-      <label for="password">Password</label>
-      <input id="password" name="password" type="password" formControlName="password"  placeholder="Password..." >
-      <pre>{{signInForm.get('password')?.errors | json }}</pre>
+
+    @let password = signInForm.controls.password;
+    @let passwordHasErrors = password.invalid && (password.touched || password.dirty);
+    @let passwordIsValid = password.valid && password.dirty;
+
+    <div class="field" [class.is-invalid]="passwordHasErrors" [class.is-valid]="passwordIsValid">
+      <label class="field-label" for="password">Password</label>
+
+      <div class="field-control">
+        <input id="password" type="password" formControlName="password" />
+        <span class="field-status">
+          @if (passwordHasErrors) {
+            <app-icon name="alertCircle" />
+          } @else if (passwordIsValid) {
+            <app-icon name="circleCheck" />
+          }
+        </span>
+      </div>
+
+      <div>
+        @if (passwordHasErrors) {
+          <ul class="field-errors">
+            @if (password.hasError('required')) {
+              <li>Password is required.</li>
+            }
+            @if (password.hasError('minlength')) {
+              @let minlength = password.getError('minlength');
+              <li>
+                Use at least {{ minlength.requiredLength }} characters ({{
+                  minlength.actualLength
+                }}/{{ minlength.requiredLength }}).
+              </li>
+            }
+            @if (password.hasError('pattern')) {
+              <li>Use lowercase letters or numbers, plus at least one of !&#64;#$%^&amp;*</li>
+            }
+          </ul>
+        } @else {
+          <p class="field-hint">
+            6–32 lowercase letters or numbers, with at least one of !&#64;#$%^&amp;*
+          </p>
+        }
+      </div>
     </div>
-    <div class="row-control">
-      <label>
-        <input type="checkbox"  placeholder="Check me" formControlName="rememberMe"/>
-        Remember me
-      </label>
-    </div>
-    <div class="row-control row-actions">
-      <button [disabled]="!signInForm.valid" mat-raised-button color="primary"
-              type="submit">Sign
-        in</button>
-      <button type="button" (click)="log()">Log</button>
+
+    <label class="field-check">
+      <input type="checkbox" formControlName="rememberMe" />
+      Remember me
+    </label>
+
+    <div class="form-actions">
+      <button
+        class="button button-primary"
+        type="submit"
+        [disabled]="signInForm.invalid || signInForm.pending"
+      >
+        @if (signInForm.pending) {
+          <app-spinner size="xs" label="" />
+          Checking…
+        } @else {
+          Sign in
+        }
+      </button>
+      <button class="button button-ghost" type="button" (click)="log()">Log</button>
     </div>
   </form>
-  <pre>{{ signInForm.value | json }}</pre>
-  <p>Errors</p>
-  <pre>{{ signInForm.errors | json }}</pre>
-</div>
+
+  <aside class="form-debug">
+    <h3>Debug</h3>
+    <pre>
+status: {{ signInForm.status }}
+value: {{ signInForm.value | json }}
+username errors: {{ username.errors | json }}
+password errors: {{ password.errors | json }}</pre>
+  </aside>
+</section>
