@@ -17,11 +17,15 @@
           #name="ngModel"
           autocomplete="off"
           appNoWhitespaceValidator
+          appUsernameTakenAsyncValidator
           (click)="logForm(name.control.errors, '#name=ngModel')"
         />
       </mat-form-field>
 
       @let userNameControl = name;
+      @if(userNameControl.pending) {
+        <app-spinner [size]="'lg'"/>
+      }
       @if (userNameControl && signInForm.invalid) {
 
         <pre>{{ userNameControl.errors | json }}</pre>
@@ -54,7 +58,7 @@
       >Remember me</mat-checkbox>
     </div>
     <div class="row-control row-actions">
-      <button mat-raised-button color="primary" type="submit" [disabled]="signInForm.invalid">Sign in</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="!signInForm.valid">Sign in</button>
       <button type="button" (click)="logForm(signInForm, 'sign-in form')">Log</button>
     </div>
   </form>

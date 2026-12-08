@@ -1,19 +1,13 @@
 import { Component, inject } from '@angular/core';
-import { MatFormField, MatLabel } from '@angular/material/input';
-import { MatCheckbox } from '@angular/material/checkbox';
-import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { JsonPipe } from '@angular/common';
 import { MatButton } from '@angular/material/button';
 import { noWhitespaceValidator } from '../validator/functions';
+import { userNameTakenAsyncValidator } from '../validator/aysnc-validators';
+import { Spinner } from '../../shared/spinner/spinner';
 
 @Component({
-  imports: [MatFormField, MatLabel, MatCheckbox, ReactiveFormsModule, JsonPipe, MatButton],
+  imports: [ReactiveFormsModule, JsonPipe, MatButton, Spinner],
   selector: 'app-sign-in-rf',
   styles: `
     h2 {
@@ -32,6 +26,9 @@ import { noWhitespaceValidator } from '../validator/functions';
       margin: 0;
       vertical-align: middle;
     }
+    input.ng-pending {
+      border-left: 3px solid orange;
+    }
     input.ng-invalid {
       border-left: 3px solid crimson;
     }
@@ -44,7 +41,11 @@ export class SignInRf {
   signInForm = this.fb.group({
     username: [
       '',
-      [Validators.required, Validators.minLength(6), noWhitespaceValidator()],
+      {
+        validators: [Validators.required, Validators.minLength(6), noWhitespaceValidator()],
+        asyncValidators: [userNameTakenAsyncValidator],
+        updateOn: 'blur',
+      },
     ],
     password: [
       '',

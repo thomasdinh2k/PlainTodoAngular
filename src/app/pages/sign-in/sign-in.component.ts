@@ -5,6 +5,8 @@ import { MatButton } from '@angular/material/button';
 import { FormsModule, NgForm } from '@angular/forms';
 import { JsonPipe } from '@angular/common';
 import { NoWhitespaceValidatorDirective } from '../validator/functions';
+import { UserNameTakenAsyncDirective } from '../validator/aysnc-validators';
+import { Spinner } from '../../shared/spinner/spinner';
 
 @Component({
   imports: [
@@ -16,6 +18,8 @@ import { NoWhitespaceValidatorDirective } from '../validator/functions';
     FormsModule,
     JsonPipe,
     NoWhitespaceValidatorDirective,
+    UserNameTakenAsyncDirective,
+    Spinner,
   ],
   selector: 'app-sign-in',
   styles: `
