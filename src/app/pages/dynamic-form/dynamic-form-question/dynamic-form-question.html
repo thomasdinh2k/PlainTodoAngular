@@ -1,0 +1,47 @@
+<!--<div class="field">-->
+<!--  <label class="field-label" for="question">Label</label>-->
+
+<!--  <div class="field-control">-->
+<!--    <input id="question" type="text" />-->
+<!--  </div>-->
+
+<!--  <ul class="field-errors">-->
+<!--    <li>Label is required</li>-->
+<!--  </ul>-->
+<!--</div>-->
+@let field = question();
+<div class='field' [formGroup]="form()">
+  <label class="field-label" [attr.for]="field.key"> {{ field.label }}</label>
+
+  <div class="field-control">
+
+    @switch (field.controlType) {
+      @case ('textbox') {
+        <input
+          [formControlName]="field.key"
+          [id]="field.key"
+          [type]="field.type"
+          [placeholder]="field.placeholder"
+        />
+      }
+      @case ('dropdown'){
+        <select
+          [id]="field.key"
+          [name]="field.key"
+          [formControlName]="field.key"
+        >
+          <option value="" disabled selected>-- {{ field.placeholder }} --</option>
+          @for (o of field.options; track $index) {
+            <option [value]="o.value">{{ o.value }}</option>
+          }
+        </select>
+      }
+    }
+  </div>
+
+  @if (!isValid) {
+    <ul class="field-errors">
+      <li>{{field.label}} is required</li>
+    </ul>
+  }
+</div>

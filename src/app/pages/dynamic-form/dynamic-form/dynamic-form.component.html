@@ -1,0 +1,21 @@
+<section class="form-page">
+  <form class="form-card" [formGroup]="form()" (ngSubmit)="onSubmit()">
+    <header class="form-card-header">
+      <h2>Job Application for Heroes</h2>
+      <p class="sub-text">Dynamic form</p>
+    </header>
+
+    @for (question of questions(); track question) {
+      <app-question [form]="form()" [question]="question"/>
+    }
+
+    <div class="form-actions">
+      <button class="button button-primary" type="submit" [disabled]="!form().valid">Save</button>
+    </div>
+  </form>
+
+  <aside class="form-debug">
+    <h3>Saved the following values</h3>
+    <pre>{{ payload | json }}</pre>
+  </aside>
+</section>

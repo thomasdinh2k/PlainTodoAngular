@@ -82,7 +82,8 @@
 
 /* The selector is specific enough to win over the global
    .ng-valid / .ng-invalid borders in src/_form.scss. */
-.field > .field-control > input {
+.field > .field-control > input,
+.field > .field-control > select {
   display: block;
   width: 100%;
   height: 40px;
@@ -94,17 +95,25 @@
   font-size: var(--text-md);
 }
 
+.field > .field-control > select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23584ab6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-3) center;
+  cursor: pointer;
+}
+
 .field-control > input::placeholder {
   color: var(--color-text-muted);
   opacity: 0.7;
 }
 
-.field:not(.is-pending, .is-invalid, .is-valid) .field-control > input:hover {
+.field:not(.is-pending, .is-invalid, .is-valid) .field-control > :is(input, select):hover {
   border-color: var(--color-primary);
 }
 
 /* Focus: a soft halo in the state's colour instead of the global outline. */
-.field-control > input:focus-visible {
+.field-control > :is(input, select):focus-visible {
   outline: none;
   border-color: var(--field-focus);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--field-focus) 22%, transparent);

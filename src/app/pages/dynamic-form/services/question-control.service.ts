@@ -1,0 +1,18 @@
+import { Service } from '@angular/core';
+import { QuestionBase } from '../question-base';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+
+@Service()
+export class QuestionControlService {
+  toFormGroup(questions: QuestionBase<string>[]) : FormGroup {
+    const group: Record<string, any> = {};
+
+    questions.forEach((question) => {
+      group[question['key']] = question.required
+        ?  new FormControl(question.value || '', Validators.required)
+        : new FormControl(question.value || '');
+    })
+
+    return new FormGroup(group);
+  }
+}
