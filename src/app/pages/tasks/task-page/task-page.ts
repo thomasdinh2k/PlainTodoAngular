@@ -3,9 +3,11 @@ import { TaskStore } from '../../../tasks/task-store';
 import { AddTaskForm } from '../../../components/add-task-form/add-task-form';
 import { TaskStats } from '../../../components/task-stats/task-stats';
 import { TaskList } from '../../../components/task-list/task-list';
+import { TaskStorage } from '../../../tasks/task-storage';
 
 @Component({
   imports: [AddTaskForm, TaskStats, TaskList],
+  providers: [TaskStorage, TaskStore],
   styles: ``,
   template: `
     <div class="task-card">

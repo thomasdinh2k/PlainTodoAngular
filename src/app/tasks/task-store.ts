@@ -10,7 +10,7 @@ import { isTaskValid } from './task-validation';
 let nextStoreId = 0;
 
 /** Single source of truth for the task list. Every change is saved to storage. */
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class TaskStore implements OnDestroy {
   readonly instanceId: number = ++nextStoreId;
   private readonly storage = inject(TaskStorage);

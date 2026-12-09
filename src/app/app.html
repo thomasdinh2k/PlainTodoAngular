@@ -4,11 +4,11 @@
     <h1>Taskboard</h1>
   </header>
 
-  <app-category-nav [counts]="store.categoryCounts()" />
+  <app-category-nav />
 </aside>
 
 <main class="panel">
-  <app-today-header (clockClick)="store.loadMockIfEmpty()" />
+  <app-today-header  />
 
   <router-outlet />
 </main>

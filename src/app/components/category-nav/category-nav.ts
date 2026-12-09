@@ -23,7 +23,7 @@ const NAV_ITEMS: readonly CategoryNavItem[] = [
 })
 export class CategoryNav {
   protected router = inject(Router);
-  readonly counts = input.required<CategoryCounts>();
+  readonly counts = input<CategoryCounts>();
   /** Category marked as current. Filtering is not implemented yet, so it stays on "all". */
   readonly current = input<CategoryFilter>('all');
 

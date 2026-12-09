@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { STORAGE_KEY, Task } from './task.model';
 
 /** Reads and writes the task list in localStorage. */
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class TaskStorage {
   /**
    * Returns whatever array is stored; entries are not validated here.
