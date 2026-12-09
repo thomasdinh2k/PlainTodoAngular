@@ -4,7 +4,7 @@ import { form, FormField, maxLength, required, validate } from '@angular/forms/s
 import { Icon } from '../../shared/icon/icon';
 import { CATEGORIES, NewTask, Priority } from '../../tasks/task.model';
 
-const INITIAL_VALUE: NewTask = { title: '', category: 'work', priority: 'medium' };
+const INITIAL_VALUE: NewTask = { title: '', category: 'study', priority: 'high' };
 
 /** Shown in this order in the priority select. */
 const PRIORITY_OPTIONS: readonly Priority[] = ['high', 'medium', 'low'];

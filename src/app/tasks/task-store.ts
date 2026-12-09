@@ -1,4 +1,4 @@
-import { computed, inject, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, OnDestroy, signal } from '@angular/core';
 import { MOCK_TASKS } from './mock-tasks';
 import { NewTask, Task } from './task.model';
 import { addTask, deleteTask, toggleTask } from './task-actions';
@@ -6,9 +6,13 @@ import { getCategoryCounts, getStat } from './task-selectors';
 import { TaskStorage } from './task-storage';
 import { isTaskValid } from './task-validation';
 
+
+let nextStoreId = 0;
+
 /** Single source of truth for the task list. Every change is saved to storage. */
 @Injectable({ providedIn: 'root' })
-export class TaskStore {
+export class TaskStore implements OnDestroy {
+  readonly instanceId: number = ++nextStoreId;
   private readonly storage = inject(TaskStorage);
   private readonly state = signal<readonly Task[]>(this.loadInitialTasks());
 
@@ -17,8 +21,13 @@ export class TaskStore {
   readonly categoryCounts = computed(() => getCategoryCounts(this.state()));
 
   constructor() {
+    console.log(`[Task Store] created #${this.instanceId}`);
     // Write the cleaned-up list back, so invalid entries don't stay in storage
     this.storage.save(this.state());
+  }
+
+  ngOnDestroy() {
+    console.log(`[Task Store] destroyed #${this.instanceId}`)
   }
 
   add(newTask: NewTask): void {
