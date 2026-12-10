@@ -1,0 +1,60 @@
+<section class="form-page">
+  <form #taskForm="ngForm" class="form-card" (ngSubmit)="onSubmit()">
+    <header class="form-card-header">
+      <h2>New task</h2>
+      <p class="sub-text">Template-driven form</p>
+    </header>
+
+    <div class="field">
+      <label class="field-label" for="td-title">Title</label>
+      <div class="field-control">
+        <input
+          id="td-title"
+          type="text"
+          name="title"
+          [(ngModel)]="task.title"
+          #titleModel="ngModel"
+          required
+          placeholder="Study dependency injection"
+        />
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="td-category">Category</label>
+      <div class="field-control">
+        <select id="td-category" name="category" [(ngModel)]="task.category">
+          @for (category of categories; track category) {
+            <option [value]="category">{{ category | titlecase }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="td-priority">Priority</label>
+      <div class="field-control">
+        <select id="td-priority" name="priority" [(ngModel)]="task.priority">
+          @for (priority of priorities; track priority) {
+            <option [value]="priority">{{ priority | titlecase }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="button button-primary" type="submit">Add task</button>
+      <button class="button button-ghost" type="button" (click)="fillDemo()">Fill demo</button>
+      <button class="button button-ghost" type="button" (click)="logForm()">Log</button>
+    </div>
+  </form>
+
+  <aside class="form-debug">
+    <h3>Debug</h3>
+    <pre>
+status: {{ taskForm.status }}
+form value: {{ taskForm.value | json }}
+data model (task): {{ task | json }}
+title: touched={{ titleModel.touched }} dirty={{ titleModel.dirty }}</pre>
+  </aside>
+</section>

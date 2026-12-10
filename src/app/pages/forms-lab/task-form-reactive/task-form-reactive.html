@@ -1,0 +1,58 @@
+<section class="form-page">
+  <form class="form-card" [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+    <header class="form-card-header">
+      <h2>New task</h2>
+      <p class="sub-text">Reactive form</p>
+    </header>
+
+    <div class="field">
+      <label class="field-label" for="rf-title">Title</label>
+      <div class="field-control">
+        <input
+          id="rf-title"
+          type="text"
+          formControlName="title"
+          placeholder="Study dependency injection"
+        />
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="rf-category">Category</label>
+      <div class="field-control">
+        <select id="rf-category" formControlName="category">
+          @for (category of categories; track category) {
+            <option [value]="category">{{ category | titlecase }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="rf-priority">Priority</label>
+      <div class="field-control">
+        <select id="rf-priority" formControlName="priority">
+          @for (priority of priorities; track priority) {
+            <option [value]="priority">{{ priority | titlecase }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="button button-primary" type="submit">Add task</button>
+      <button class="button button-ghost" type="button" (click)="fillDemo()">Fill demo</button>
+      <button class="button button-ghost" type="button" (click)="logForm()">Log</button>
+    </div>
+  </form>
+
+  <aside class="form-debug">
+    <h3>Debug</h3>
+    <pre>
+status: {{ taskForm.status }}
+form value: {{ taskForm.value | json }}
+raw value: {{ taskForm.getRawValue() | json }}
+title: touched={{ taskForm.controls.title.touched }} dirty={{ taskForm.controls.title.dirty }}
+priority: touched={{ taskForm.controls.priority.touched }} dirty={{ taskForm.controls.priority.dirty }}</pre>
+  </aside>
+</section>
