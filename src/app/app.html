@@ -9,11 +9,12 @@
 
 <main class="panel">
   <app-today-header (clockClick)="store.loadMockIfEmpty()" />
-  <app-task-stats [stat]="store.stat()" />
-  <app-add-task-form (addTask)="addTask($event)" />
-  <app-task-list
-    [tasks]="store.tasks()"
-    (toggleTask)="store.toggle($event)"
-    (deleteTask)="store.delete($event)"
-  />
+
+  <button appHighLight appClickCounter>I am a normal button</button>
+
+  <button appHighLight appClickCounter app-primary-button>I am a special primary button!</button>
+
+  <p appHighLight appClickCounter style="color: hotpink;">I'm a paragraph tag</p>
+
+  <h2 appClickCounter appHighLight >I am a heading tag</h2>
 </main>

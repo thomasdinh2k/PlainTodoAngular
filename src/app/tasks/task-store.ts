@@ -17,6 +17,7 @@ export class TaskStore {
   readonly categoryCounts = computed(() => getCategoryCounts(this.state()));
 
   constructor() {
+    // console.log(`[Task Store] created #${this.instanceId}`);
     // Write the cleaned-up list back, so invalid entries don't stay in storage
     this.storage.save(this.state());
   }

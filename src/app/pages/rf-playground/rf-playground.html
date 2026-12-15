@@ -1,0 +1,34 @@
+<h2>Reactive forms playground</h2>
+
+<section>
+  <h3>A. [formGroup] + formControlName</h3>
+  <form [formGroup]="form">
+    <input formControlName="name" placeholder="name" />
+  </form>
+  <pre>form.value = {{ form.value | json }}</pre>
+</section>
+
+<section>
+  <h3>B. [formControl] alone (no [formGroup])</h3>
+  <input [formControl]="lonely" placeholder="lonely" />
+  <pre>lonely.value = {{ lonely.value | json }}</pre>
+</section>
+
+<section>
+  <h3>C. formControlName without [formGroup]</h3>
+  <label>
+    <input type="checkbox" (change)="showBroken.set(!showBroken())" />
+    render it (check the console)
+  </label>
+  @if (showBroken()) {
+    <input formControlName="name" placeholder="broken" />
+  }
+</section>
+
+<section>
+  <h3>D. [formGroup] but input has no formControlName</h3>
+  <form [formGroup]="form">
+    <input placeholder="not bound" />
+  </form>
+  <pre>form.value = {{ form.value | json }}</pre>
+</section>
