@@ -1,5 +1,6 @@
 import { Component, input } from '@angular/core';
 import { CategoryCounts, CategoryFilter } from '../../tasks/task.model';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 interface CategoryNavItem {
   key: CategoryFilter;
@@ -18,6 +19,7 @@ const NAV_ITEMS: readonly CategoryNavItem[] = [
   selector: 'app-category-nav',
   templateUrl: './category-nav.html',
   styleUrl: './category-nav.css',
+  imports: [RouterLink, RouterLinkActive],
 })
 export class CategoryNav {
   readonly counts = input.required<CategoryCounts>();
