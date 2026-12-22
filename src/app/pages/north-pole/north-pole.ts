@@ -1,5 +1,5 @@
-import { Component, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Component, inject, signal } from '@angular/core';
+import { ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Badge, NorthPoleService } from '../../service/north-pole.service';
 
 /** Layout for every North Pole room: badge picker, room links, and the current room. */
@@ -11,6 +11,16 @@ import { Badge, NorthPoleService } from '../../service/north-pole.service';
 })
 export class NorthPole {
   protected readonly northPole = inject(NorthPoleService);
+
+  private route = inject(ActivatedRoute);
+
+  from = signal<string | null>(null);
+
+  constructor() {
+    this.route.queryParams.subscribe((params) => {
+      this.from.set(params['from']);
+    });
+  }
 
   protected readonly badges: readonly { key: Badge; label: string }[] = [
     { key: 'visitor', label: '🧍 Visitor' },
@@ -25,4 +35,8 @@ export class NorthPole {
     { path: '/north-pole/office', label: '🗄️ Santa’s office', exact: false },
     { path: '/north-pole/gift', label: '🎁 Gift', exact: false },
   ];
+
+  lookupRooms(val: any): string {
+    return this.rooms.find(r => r.path === val)?.label ?? val
+  }
 }

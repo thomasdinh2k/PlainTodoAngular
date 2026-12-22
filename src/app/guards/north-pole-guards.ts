@@ -1,4 +1,4 @@
-import { CanActivateFn, CanDeactivateFn, Router } from '@angular/router';
+import { CanActivateFn, CanDeactivateFn, CanMatchFn, Router } from '@angular/router';
 import { inject } from '@angular/core';
 import { Badge, NorthPoleService } from '../service/north-pole.service';
 import { WriteLetter } from '../pages/north-pole/rooms/write-letter';
@@ -7,15 +7,19 @@ export const northPoleGuardFactoryFn = (
   allowedBadges: Badge[],
   fallbackTo?: any[],
 ): CanActivateFn => {
-  return () => {
+  return (route, state) => {
     const service = inject(NorthPoleService);
     const router = inject(Router);
 
+    const { url: from } = state;
+
     if (!allowedBadges.includes(service.badge())) {
-      if (!fallbackTo) {
-        return false;
-      }
-      return router.createUrlTree(fallbackTo);
+
+      return router.createUrlTree(fallbackTo ?? ['/north-pole'], {
+        queryParams: {
+          from
+        }
+      });
     }
 
     return true;
@@ -28,4 +32,8 @@ export const unsavedChangesGuard: CanDeactivateFn<WriteLetter> = (
   return component.hasUnsavedChanges()
     ? confirm('You have unsaved changes. Are you sure you want to leave?')
     : true;
+}
+
+export const giftGuard: CanMatchFn = () => {
+  return inject(NorthPoleService).isChristmas();
 }

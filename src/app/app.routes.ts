@@ -9,7 +9,11 @@ import { CookieBudget, NaughtyList } from './pages/north-pole/rooms/secret-files
 import { Workshop } from './pages/north-pole/rooms/workshop';
 import { WriteLetter } from './pages/north-pole/rooms/write-letter';
 import { SockExchange } from './pages/sock-exchange/sock-exchange';
-import { northPoleGuardFactoryFn, unsavedChangesGuard } from './guards/north-pole-guards';
+import {
+  giftGuard,
+  northPoleGuardFactoryFn,
+  unsavedChangesGuard,
+} from './guards/north-pole-guards';
 
 export const routes: Routes = [
   { path: 'clouds/:name', component: CloudRegistry },
@@ -42,8 +46,7 @@ export const routes: Routes = [
           { path: 'cookie-budget', component: CookieBudget },
         ],
       },
-      // Same path twice: without a guard, the first one always wins.
-      { path: 'gift', component: OpenGift },
+      { path: 'gift', component: OpenGift, canMatch: [giftGuard] },
       { path: 'gift', component: WrappedGift },
     ],
   },

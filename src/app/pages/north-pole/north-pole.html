@@ -28,6 +28,10 @@
     </label>
   </div>
 
+  @if (from()) {
+    <div>You can't access the given route: <span style="color: darkred">{{ lookupRooms(from())}}</span></div>
+  }
+
   <nav class="rooms" aria-label="Rooms">
     @for (room of rooms; track room.path) {
       <a [routerLink]="room.path" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: room.exact }">
