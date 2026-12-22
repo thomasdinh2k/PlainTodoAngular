@@ -1,0 +1,40 @@
+<section class="page">
+  <header class="snow">
+    <span class="tree" aria-hidden="true">🎄</span>
+    <div>
+      <span class="eyebrow">Security level: one sleepy reindeer</span>
+      <h2>North Pole Headquarters</h2>
+      <p>Every door is unlocked. Please hire some guards.</p>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="group" role="group" aria-label="Your badge">
+      <span>Your badge:</span>
+      @for (b of badges; track b.key) {
+        <button type="button" [attr.aria-pressed]="northPole.badge() === b.key" (click)="northPole.badge.set(b.key)">
+          {{ b.label }}
+        </button>
+      }
+    </div>
+    <label class="group">
+      <input
+        #christmas
+        type="checkbox"
+        [checked]="northPole.isChristmas()"
+        (change)="northPole.isChristmas.set(christmas.checked)"
+      />
+      It is Christmas Day
+    </label>
+  </div>
+
+  <nav class="rooms" aria-label="Rooms">
+    @for (room of rooms; track room.path) {
+      <a [routerLink]="room.path" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: room.exact }">
+        {{ room.label }}
+      </a>
+    }
+  </nav>
+
+  <router-outlet />
+</section>

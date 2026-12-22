@@ -1,0 +1,45 @@
+:host { display: block; flex: 1; min-height: 0; overflow-y: auto; }
+
+.page { display: flex; flex-direction: column; gap: var(--space-4); }
+
+.snow {
+  position: relative; overflow: hidden; min-height: 150px;
+  display: flex; align-items: flex-end; padding: 1.5rem;
+  border-radius: var(--border-radius-xl);
+  background: linear-gradient(180deg, #0f5132, #0b3d26);
+  color: #fff;
+}
+/* Snow falls on the right side only, so it never covers the text */
+.snow::before {
+  content: ''; position: absolute; inset: 0 0 0 60%;
+  background:
+    radial-gradient(circle, #fff 2px, transparent 3px) 0 0 / 46px 46px,
+    radial-gradient(circle, #ffffff99 1.5px, transparent 2.5px) 20px 26px / 62px 62px;
+  mask-image: linear-gradient(90deg, transparent, #000 40%);
+  animation: snowfall 8s linear infinite;
+}
+.snow h2 { font-size: var(--text-xl); line-height: 1.2; }
+.eyebrow { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; color: #ffd98a; }
+.tree { position: absolute; top: 24px; right: 32px; font-size: 5rem; line-height: 1; }
+/* Each layer moves by its own tile height, so the loop has no jump */
+@keyframes snowfall { to { background-position: 0 46px, 20px 88px; } }
+
+.controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); font-size: var(--text-sm); }
+.group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.group button {
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-thin) solid #0f5132; border-radius: 999px;
+  background: var(--color-bg-surface); color: var(--color-text); font-size: var(--text-sm);
+}
+.group button[aria-pressed='true'] { background: #0f5132; color: #fff; }
+
+.rooms { display: flex; flex-wrap: wrap; gap: var(--space-2); border-bottom: 2px solid #b3202c; }
+.rooms a {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--border-radius-sm) var(--border-radius-sm) 0 0;
+  color: var(--color-text); font-size: var(--text-sm); font-weight: 600; text-decoration: none;
+}
+.rooms a:hover { background: #b3202c1a; }
+.rooms a.active { background: #b3202c; color: #fff; }
+
+@media (prefers-reduced-motion: reduce) { .snow::before { animation: none; } }

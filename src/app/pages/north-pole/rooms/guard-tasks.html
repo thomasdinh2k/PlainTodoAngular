@@ -1,0 +1,21 @@
+<h3>Your guard tasks</h3>
+<p class="muted">Pick a badge above, then try each room. Right now, everybody can go everywhere.</p>
+
+<ol class="list">
+  @for (task of tasks; track task.guard) {
+    <li class="card">
+      <h4>{{ $index + 1 }}. {{ task.title }} (<code>{{ task.guard }}</code>)</h4>
+      <p>{{ task.goal }}</p>
+      <p class="muted">It works when:</p>
+      <ul>
+        @for (check of task.checks; track check) {
+          <li>{{ check }}</li>
+        }
+      </ul>
+      <details>
+        <summary>Show hint</summary>
+        <p>{{ task.hint }}</p>
+      </details>
+    </li>
+  }
+</ol>
