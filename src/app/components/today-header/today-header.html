@@ -1,8 +1,9 @@
 <header>
   <div class="date">
     <!-- "Thursday" / "November 12, 2026" -->
-    <span class="day">{{ now() | date: 'EEEE' }}</span>
-    <span class="sub-text">{{ now() | date: 'MMMM d, y' }}</span>
+<!--    <span class="day">{{ now() | date: 'EEEE' }}</span>-->
+    <span class="day">{{ now() | date: 'MMMM d, y' }}</span>
+    <span class="sub-text">Current URL: <span style="text-decoration: underline">{{ fullUrl }}</span></span>
   </div>
   <div class="time" (click)="clockClick.emit()">
     <app-icon name="clock" />

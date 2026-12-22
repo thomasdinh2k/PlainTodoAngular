@@ -1,4 +1,4 @@
-import { ActivatedRouteSnapshot, ResolveFn, RouterStateSnapshot, Routes } from '@angular/router';
+import { Routes } from '@angular/router';
 import { CloudRegistry } from './pages/cloud-registry/cloud-registry';
 import { HauntedRentals } from './pages/haunted-rentals/haunted-rentals';
 import { NorthPole } from './pages/north-pole/north-pole';
@@ -9,13 +9,7 @@ import { CookieBudget, NaughtyList } from './pages/north-pole/rooms/secret-files
 import { Workshop } from './pages/north-pole/rooms/workshop';
 import { WriteLetter } from './pages/north-pole/rooms/write-letter';
 import { SockExchange } from './pages/sock-exchange/sock-exchange';
-
-// const titleResolver: ResolveFn<string> = (route: ActivatedRouteSnapshot, state: RouterStateSnapshot) => {
-//
-//   console.log(route, state);
-//
-//   return 'abcd';
-// }
+import { northPoleGuardFactoryFn, unsavedChangesGuard } from './guards/north-pole-guards';
 
 export const routes: Routes = [
   { path: 'clouds/:name', component: CloudRegistry },
@@ -28,11 +22,21 @@ export const routes: Routes = [
     title: 'North Pole',
     children: [
       { path: '', component: GuardTasks },
-      { path: 'workshop', component: Workshop },
-      { path: 'letter', component: WriteLetter },
+      {
+        path: 'workshop',
+        component: Workshop,
+        canActivate: [northPoleGuardFactoryFn(['santa', 'elf'])],
+      },
+      {
+        path: 'letter',
+        component: WriteLetter,
+        canActivate: [northPoleGuardFactoryFn(['visitor'])],
+        canDeactivate: [unsavedChangesGuard],
+      },
       {
         path: 'office',
         component: SantaOffice,
+        canActivateChild: [northPoleGuardFactoryFn(['santa'], ['/north-pole/office'])],
         children: [
           { path: 'naughty-list', component: NaughtyList },
           { path: 'cookie-budget', component: CookieBudget },

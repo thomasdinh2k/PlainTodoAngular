@@ -1,8 +1,5 @@
-import { Component, inject } from '@angular/core';
-import { AddTaskForm } from './components/add-task-form/add-task-form';
+import { Component, DOCUMENT, inject } from '@angular/core';
 import { CategoryNav } from './components/category-nav/category-nav';
-import { TaskList } from './components/task-list/task-list';
-import { TaskStats } from './components/task-stats/task-stats';
 import { TodayHeader } from './components/today-header/today-header';
 import { Icon } from './shared/icon/icon';
 import { NewTask } from './tasks/task.model';
@@ -11,18 +8,15 @@ import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [AddTaskForm, CategoryNav, Icon, TaskList, TaskStats, TodayHeader, RouterOutlet],
+  imports: [CategoryNav, Icon, TodayHeader, RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
-  protected readonly store = inject(TaskStore);
+  private document = inject(DOCUMENT);
 
-  protected addTask(newTask: NewTask): void {
-    try {
-      this.store.add(newTask);
-    } catch (e) {
-      console.error('Error while submitting form', e);
-    }
+  get fullUrl(): string {
+    return this.document.location.href;
   }
+
 }

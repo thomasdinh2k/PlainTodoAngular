@@ -1,5 +1,10 @@
 :host { display: block; flex: 1; min-height: 0; overflow-y: auto; }
 
+.wrapper {
+  max-height: 230px;
+  overflow-y: scroll;
+}
+
 .page { display: flex; flex-direction: column; gap: var(--space-4); }
 
 .snow {

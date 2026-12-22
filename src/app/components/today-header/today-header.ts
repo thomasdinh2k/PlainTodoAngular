@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, DestroyRef, inject, output, signal } from '@angular/core';
+import { Component, DestroyRef, DOCUMENT, inject, output, signal } from '@angular/core';
 import { Icon } from '../../shared/icon/icon';
 
 /** Today's day and date, plus a live clock. */
@@ -12,6 +12,12 @@ import { Icon } from '../../shared/icon/icon';
 export class TodayHeader {
   /** Fired when the clock is clicked (used to load demo data). */
   readonly clockClick = output<void>();
+
+  private document = inject(DOCUMENT);
+
+  get fullUrl(): string {
+    return this.document.location.href;
+  }
 
   protected readonly now = signal(new Date());
 

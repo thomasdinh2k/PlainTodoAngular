@@ -1,4 +1,4 @@
-import { Component, computed, DOCUMENT, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
 type HouseType = 'castle' | 'cottage' | 'apartment';
@@ -18,18 +18,102 @@ interface Rental {
 const PAGE_SIZE = 3;
 
 const RENTALS: readonly Rental[] = [
-  { name: 'Castle Dampstone', type: 'castle', price: 320, rating: 4.8, ghosts: 13, note: 'Moat included. So is the thing in the moat.' },
-  { name: 'Whispering Cottage', type: 'cottage', price: 85, rating: 4.1, ghosts: 2, note: 'The whispers are mostly recipes.' },
-  { name: 'Flat 13B', type: 'apartment', price: 60, rating: 3.2, ghosts: 1, note: 'The ghost pays half the rent. Late.' },
-  { name: 'Fort Regret', type: 'castle', price: 210, rating: 3.9, ghosts: 7, note: 'Great views of your past mistakes.' },
-  { name: 'Creaky Pines', type: 'cottage', price: 95, rating: 4.5, ghosts: 3, note: 'Every floorboard has an opinion.' },
-  { name: 'The Cold Spot Studio', type: 'apartment', price: 72, rating: 4.0, ghosts: 2, note: 'Free air conditioning, all year, no off switch.' },
-  { name: 'Count Bernard’s Keep', type: 'castle', price: 450, rating: 4.9, ghosts: 21, note: 'No mirrors. No garlic. Lovely breakfast.' },
-  { name: 'Gran’s Old Place', type: 'cottage', price: 40, rating: 5, ghosts: 1, note: 'Gran is still here. You look thin.' },
-  { name: 'Elevator to Floor -7', type: 'apartment', price: 55, rating: 2.4, ghosts: 9, note: 'The building only has four floors.' },
-  { name: 'Mildew Manor', type: 'castle', price: 180, rating: 2.9, ghosts: 5, note: 'The ghosts asked for a dehumidifier.' },
-  { name: 'Foggy Hollow Hut', type: 'cottage', price: 66, rating: 3.6, ghosts: 4, note: 'Cosy. You will not find the door again.' },
-  { name: 'Poltergeist Penthouse', type: 'apartment', price: 275, rating: 4.4, ghosts: 6, note: 'Furniture rearranged daily at no extra cost.' },
+  {
+    name: 'Castle Dampstone',
+    type: 'castle',
+    price: 320,
+    rating: 4.8,
+    ghosts: 13,
+    note: 'Moat included. So is the thing in the moat.',
+  },
+  {
+    name: 'Whispering Cottage',
+    type: 'cottage',
+    price: 85,
+    rating: 4.1,
+    ghosts: 2,
+    note: 'The whispers are mostly recipes.',
+  },
+  {
+    name: 'Flat 13B',
+    type: 'apartment',
+    price: 60,
+    rating: 3.2,
+    ghosts: 1,
+    note: 'The ghost pays half the rent. Late.',
+  },
+  {
+    name: 'Fort Regret',
+    type: 'castle',
+    price: 210,
+    rating: 3.9,
+    ghosts: 7,
+    note: 'Great views of your past mistakes.',
+  },
+  {
+    name: 'Creaky Pines',
+    type: 'cottage',
+    price: 95,
+    rating: 4.5,
+    ghosts: 3,
+    note: 'Every floorboard has an opinion.',
+  },
+  {
+    name: 'The Cold Spot Studio',
+    type: 'apartment',
+    price: 72,
+    rating: 4.0,
+    ghosts: 2,
+    note: 'Free air conditioning, all year, no off switch.',
+  },
+  {
+    name: 'Count Bernard’s Keep',
+    type: 'castle',
+    price: 450,
+    rating: 4.9,
+    ghosts: 21,
+    note: 'No mirrors. No garlic. Lovely breakfast.',
+  },
+  {
+    name: 'Gran’s Old Place',
+    type: 'cottage',
+    price: 40,
+    rating: 5,
+    ghosts: 1,
+    note: 'Gran is still here. You look thin.',
+  },
+  {
+    name: 'Elevator to Floor -7',
+    type: 'apartment',
+    price: 55,
+    rating: 2.4,
+    ghosts: 9,
+    note: 'The building only has four floors.',
+  },
+  {
+    name: 'Mildew Manor',
+    type: 'castle',
+    price: 180,
+    rating: 2.9,
+    ghosts: 5,
+    note: 'The ghosts asked for a dehumidifier.',
+  },
+  {
+    name: 'Foggy Hollow Hut',
+    type: 'cottage',
+    price: 66,
+    rating: 3.6,
+    ghosts: 4,
+    note: 'Cosy. You will not find the door again.',
+  },
+  {
+    name: 'Poltergeist Penthouse',
+    type: 'apartment',
+    price: 275,
+    rating: 4.4,
+    ghosts: 6,
+    note: 'Furniture rearranged daily at no extra cost.',
+  },
 ];
 
 /**
@@ -42,11 +126,6 @@ const RENTALS: readonly Rental[] = [
   styleUrl: './haunted-rentals.css',
 })
 export class HauntedRentals {
-  private document = inject(DOCUMENT);
-
-  get fullUrl(): string {
-    return this.document.location.href;
-  }
   protected readonly types: readonly { key: TypeFilter; label: string }[] = [
     { key: 'all', label: 'All' },
     { key: 'castle', label: '🏰 Castles' },
@@ -94,8 +173,8 @@ export class HauntedRentals {
 
       const isSortKey = (value: string | undefined): value is SortKey => {
         if (!value) return false;
-        return SORT_KEYS.some(k => k === value);
-      }
+        return SORT_KEYS.some((k) => k === value);
+      };
 
       // type SortKey = 'price' | 'rating' | 'ghosts';
 
@@ -127,7 +206,7 @@ export class HauntedRentals {
         search: value,
         page: 1,
       },
-      queryParamsHandling: 'merge'
+      queryParamsHandling: 'merge',
     });
 
     // this.search.set(value);
@@ -148,7 +227,6 @@ export class HauntedRentals {
   }
 
   protected setSort(value: string): void {
-
     this.router.navigate([], {
       queryParams: {
         sort: value,
@@ -164,10 +242,10 @@ export class HauntedRentals {
     // this.page.set(page);
     this.router.navigate([], {
       queryParams: {
-        page
+        page,
       },
-      queryParamsHandling: 'merge'
-    })
+      queryParamsHandling: 'merge',
+    });
   }
 
   protected reset(): void {
