@@ -1,0 +1,64 @@
+<p>{{ fullUrl }}</p>
+<section class="page">
+  <header class="night">
+    <span class="moon" aria-hidden="true"></span>
+    <span class="ghost" aria-hidden="true">👻</span>
+    <div>
+      <span class="eyebrow">Check-in: midnight · Check-out: if you can</span>
+      <h2>Haunted House Rentals</h2>
+      <p>Find the perfect house, then send the link to a brave friend.</p>
+    </div>
+  </header>
+
+  <div class="filters">
+    <label class="field grow">
+      Search
+      <input #term type="search" placeholder="e.g. castle" [value]="search()" (input)="setSearch(term.value)" />
+    </label>
+    <label class="field">
+      Sort by
+      <select #order [value]="sort()" (change)="setSort(order.value)">
+        <option value="price">Lowest price</option>
+        <option value="rating">Best rating</option>
+        <option value="ghosts">Most ghosts</option>
+      </select>
+    </label>
+    <div class="chips" role="group" aria-label="House type">
+      @for (t of types; track t.key) {
+        <button type="button" [attr.aria-pressed]="type() === t.key" (click)="setType(t.key)">{{ t.label }}</button>
+      }
+    </div>
+  </div>
+
+  <p class="count" role="status">{{ results().length }} houses found</p>
+
+  <ul class="grid">
+    @for (r of visible(); track r.name) {
+      <li class="card">
+        <span class="art" aria-hidden="true">{{ typeIcons[r.type] }}</span>
+        <div class="info">
+          <h3>{{ r.name }}</h3>
+          <p>{{ r.note }}</p>
+          <div class="facts">
+            <strong>${{ r.price }} / night</strong>
+            <span>⭐ {{ r.rating }}</span>
+            <span>👻 {{ r.ghosts }}</span>
+          </div>
+        </div>
+      </li>
+    } @empty {
+      <li class="empty">
+        <p>Nobody lives here. Not even a ghost.</p>
+        <button type="button" (click)="reset()">Clear filters</button>
+      </li>
+    }
+  </ul>
+
+  @if (pageCount() > 1) {
+    <nav class="pager" aria-label="Pages">
+      <button type="button" [disabled]="page() === 1" (click)="setPage(page() - 1)">← Previous</button>
+      <span>Page {{ page() }} of {{ pageCount() }}</span>
+      <button type="button" [disabled]="page() === pageCount()" (click)="setPage(page() + 1)">Next →</button>
+    </nav>
+  }
+</section>

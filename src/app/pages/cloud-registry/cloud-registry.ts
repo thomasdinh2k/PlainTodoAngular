@@ -44,10 +44,11 @@ export class CloudRegistry {
   protected readonly certificate = signal<Certificate | null>(null);
 
   constructor() {
-    const name = this.route.snapshot.paramMap.get('name');
-    if (name) {
-      this.register(name);
-    }
+    this.route.params.subscribe((params) => {
+      if (params['name']) {
+        this.register(params['name']);
+      }
+    })
 
     effect(() => {
       const name = this.certificate()?.name;
