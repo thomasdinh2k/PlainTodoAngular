@@ -34,6 +34,8 @@ export class NorthPole {
     { path: '/north-pole/letter', label: '✉️ Letter', exact: false },
     { path: '/north-pole/office', label: '🗄️ Santa’s office', exact: false },
     { path: '/north-pole/gift', label: '🎁 Gift', exact: false },
+    { path: '/north-pole/form-tasks', label: '📝 Form tasks', exact: false },
+    { path: '/north-pole/toy-order', label: '🧾 Toy order', exact: false },
   ];
 
   lookupRooms(val: any): string {

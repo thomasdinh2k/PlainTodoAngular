@@ -1,0 +1,32 @@
+<h3>Your typed forms tasks</h3>
+<p class="muted">
+  Do them in order. All the code goes in the <a routerLink="/north-pole/toy-order">Toy order</a> room
+  (<code>toy-order.ts</code>). Guide:
+  <a href="https://angular.dev/guide/forms/typed-forms" target="_blank" rel="noopener">Typed forms</a>.
+</p>
+<p class="muted">
+  Test one task: <code>npx ng test --watch=false --filter "Task 1:"</code>. Test the types:
+  <code>npm run test:types</code>. Keep the names <code>form</code> and <code>lastOrder</code>.
+</p>
+
+<ol class="list">
+  @for (task of tasks; track task.api) {
+    <li class="card">
+      <h4>{{ $index + 1 }}. {{ task.title }} (<code>{{ task.api }}</code>)</h4>
+      <p>{{ task.goal }}</p>
+      <p class="muted">It works when:</p>
+      <ul>
+        @for (check of task.checks; track check) {
+          <li>{{ check }}</li>
+        }
+      </ul>
+      @if (task.names) {
+        <p class="muted">The tests look for: {{ task.names }}</p>
+      }
+      <details>
+        <summary>Show hint</summary>
+        <p>{{ task.hint }}</p>
+      </details>
+    </li>
+  }
+</ol>

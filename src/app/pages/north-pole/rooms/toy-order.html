@@ -1,0 +1,39 @@
+<h3>🧾 Toy order</h3>
+<p class="muted">The elves wrote this form without types. It has bugs. See the Form tasks page.</p>
+
+<form class="form" [formGroup]="form" (ngSubmit)="send()">
+  <label>Order number <input formControlName="orderNumber" /></label>
+  <label>Child’s name <input formControlName="childName" /></label>
+  <label>
+    Toy
+    <select formControlName="toy">
+      @for (toy of toysOptions; track toy) {
+        <option [value]="toy">{{ toy }}</option>
+      }
+    </select>
+  </label>
+  <label>Quantity <input type="number" formControlName="quantity" /></label>
+  <label>Deliver to:</label>
+  @for (option of deliveryOptions; track $index) {
+    <label>
+      <input type="radio" formControlName="delivery" [value]="option"/>{{option | capitalizeFirstCharacter }}
+    </label>
+  }
+  <label>
+  </label>
+
+  <p>Summary: <strong>{{ summary() }}</strong></p>
+
+  <div class="actions">
+    <button type="submit" [disabled]="form.invalid">Send to the elves</button>
+    <button type="button" (click)="addOne()">Add one more toy</button>
+    <button type="button" (click)="reset()">Reset</button>
+  </div>
+</form>
+
+@if (lastOrder(); as order) {
+  <div class="card">
+    <h4>The elves received</h4>
+    <pre>{{ order | json }}</pre>
+  </div>
+}
